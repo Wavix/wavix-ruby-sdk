@@ -19,6 +19,8 @@ module Wavix
 
       field :error_code, -> { String }, optional: true, nullable: false
 
+      field :errors, -> { Internal::Types::Array[Wavix::Types::WhatsAppProblemError] }, optional: true, nullable: false
+
       field :service_window_closed_at, -> { String }, optional: true, nullable: false
     end
   end
