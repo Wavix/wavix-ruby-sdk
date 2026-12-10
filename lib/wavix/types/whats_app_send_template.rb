@@ -13,6 +13,8 @@ module Wavix
       field :header, -> { Wavix::Types::WhatsAppSendTemplateHeader }, optional: true, nullable: false
 
       field :buttons, -> { Internal::Types::Array[Wavix::Types::WhatsAppSendTemplateButton] }, optional: true, nullable: false
+
+      field :carousel, -> { Wavix::Types::WhatsAppSendTemplateCarousel }, optional: true, nullable: false
     end
   end
 end
