@@ -2501,7 +2501,7 @@ client.cdrs.get(
 </dl>
 </details>
 
-<details><summary><code>client.cdrs.<a href="/lib/wavix/cdrs/client.rb">list_all</a>() -> String</code></summary>
+<details><summary><code>client.cdrs.<a href="/lib/wavix/cdrs/client.rb">list_all</a>() -> Wavix::Types::Cdr</code></summary>
 <dl>
 <dd>
 
@@ -6926,7 +6926,7 @@ client.sms_and_mms.messages.get(id: "3a525ca2-6909-4c72-9399-905adf7f3a74")
 </dl>
 </details>
 
-<details><summary><code>client.sms_and_mms.messages.<a href="/lib/wavix/sms_and_mms/messages/client.rb">list_all</a>() -> String</code></summary>
+<details><summary><code>client.sms_and_mms.messages.<a href="/lib/wavix/sms_and_mms/messages/client.rb">list_all</a>() -> Wavix::Types::Message</code></summary>
 <dl>
 <dd>
 

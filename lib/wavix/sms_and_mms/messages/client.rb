@@ -158,7 +158,7 @@ module Wavix
         # @option params [String, nil] :tag
         # @option params [Wavix::SmsAndMms::Messages::Types::ListAllMessagesRequestMessageType, nil] :message_type
         #
-        # @return [String]
+        # @return [untyped]
         def list_all(request_options: {}, **params)
           params = Wavix::Internal::Types::Utils.normalize_keys(params)
           query_params = {}
