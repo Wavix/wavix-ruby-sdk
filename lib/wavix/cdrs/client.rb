@@ -236,7 +236,7 @@ module Wavix
       # @option params [Integer, nil] :page
       # @option params [Integer, nil] :per_page
       #
-      # @return [String]
+      # @return [untyped]
       def list_all(request_options: {}, **params)
         params = Wavix::Internal::Types::Utils.normalize_keys(params)
         query_params = {}
