@@ -13,6 +13,8 @@ module Wavix
 
       field :profile_name, -> { String }, optional: false, nullable: true
 
+      field :username, -> { String }, optional: true, nullable: false
+
       field :content, -> { Wavix::Types::WhatsAppInboundContent }, optional: false, nullable: false
 
       field :context, -> { Wavix::Types::WhatsAppInboundContext }, optional: false, nullable: true
