@@ -15,6 +15,8 @@ module Wavix
 
       field :to, -> { String }, optional: false, nullable: false
 
+      field :username, -> { String }, optional: true, nullable: false
+
       field :country, -> { String }, optional: false, nullable: true
 
       field :created_at, -> { String }, optional: false, nullable: false
