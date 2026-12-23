@@ -102,5 +102,11 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-ruby-sdk: 1.13.1
-current_generation: a05ae7f2500fa6784262e18c87d6de6e7e28e9a1
+  - commit_sha: 7fbd2319ee90963459b123dacb61815df8e59423
+    tree_hash: 08902126bca085b6c390fb06b11822aeecf33034
+    timestamp: 2026-12-23T10:09:41.187Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-ruby-sdk: 1.13.1
+current_generation: 7fbd2319ee90963459b123dacb61815df8e59423
 patches: []
