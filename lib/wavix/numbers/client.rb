@@ -58,7 +58,7 @@ module Wavix
         end
       end
 
-      # Releases the listed phone numbers back to stock. Selection accepts either `ids` (record IDs) or `dids` (phone
+      # Releases the listed phone numbers back to stock. Selection accepts either `ids[]` (record IDs) or `dids` (phone
       # numbers), but not both.
       #
       # @param request_options [Hash]
@@ -75,7 +75,7 @@ module Wavix
       def delete(request_options: {}, **params)
         params = Wavix::Internal::Types::Utils.normalize_keys(params)
         query_params = {}
-        query_params["ids"] = params[:ids] if params.key?(:ids)
+        query_params["ids[]"] = params[:ids] if params.key?(:ids)
         query_params["dids"] = params[:dids] if params.key?(:dids)
 
         request = Wavix::Internal::JSON::Request.new(

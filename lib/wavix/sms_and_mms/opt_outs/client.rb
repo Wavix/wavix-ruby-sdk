@@ -70,7 +70,7 @@ module Wavix
         # @option request_options [Hash{String => Object}] :additional_body_parameters
         # @option request_options [Integer] :timeout_in_seconds
         #
-        # @return [Wavix::Types::SuccessResponse]
+        # @return [Wavix::Types::SuccessResponse, nil]
         def create(request_options: {}, **params)
           params = Wavix::Internal::Types::Utils.normalize_keys(params)
           request = Wavix::Internal::JSON::Request.new(
@@ -86,12 +86,10 @@ module Wavix
             raise Wavix::Errors::TimeoutError
           end
           code = response.code.to_i
-          if code.between?(200, 299)
-            Wavix::Types::SuccessResponse.load(response.body)
-          else
-            error_class = Wavix::Errors::ResponseError.subclass_for_code(code)
-            raise error_class.new(response.body, code: code)
-          end
+          return if code.between?(200, 299)
+
+          error_class = Wavix::Errors::ResponseError.subclass_for_code(code)
+          raise error_class.new(response.body, code: code)
         end
       end
     end

@@ -9,7 +9,7 @@ module Wavix
 
       field :callerid, -> { String }, optional: false, nullable: true
 
-      field :label, -> { String }, optional: false, nullable: false
+      field :label, -> { String }, optional: false, nullable: true
 
       field :ip_restrict, -> { Internal::Types::Boolean }, optional: true, nullable: false
 

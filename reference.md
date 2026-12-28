@@ -1616,7 +1616,7 @@ client.numbers.list(
 <dl>
 <dd>
 
-Releases the listed phone numbers back to stock. Selection accepts either `ids` (record IDs) or `dids` (phone numbers), but not both.
+Releases the listed phone numbers back to stock. Selection accepts either `ids[]` (record IDs) or `dids` (phone numbers), but not both.
 </dd>
 </dl>
 </dd>
@@ -1646,7 +1646,7 @@ client.numbers.delete(dids: "47832123321,47832123324,478321233215")
 <dl>
 <dd>
 
-**ids:** `Integer` — Record IDs of the phone numbers to release. Mutually exclusive with `dids`.
+**ids:** `Integer` — Record IDs of the phone numbers to release, one `ids[]` per ID. Mutually exclusive with `dids`.
     
 </dd>
 </dl>
@@ -1654,7 +1654,7 @@ client.numbers.delete(dids: "47832123321,47832123324,478321233215")
 <dl>
 <dd>
 
-**dids:** `String` — Comma-separated phone numbers to release. Mutually exclusive with `ids`.
+**dids:** `String` — Comma-separated phone numbers to release. Mutually exclusive with `ids[]`.
     
 </dd>
 </dl>
@@ -2110,7 +2110,7 @@ client.cdrs.list(
 <dl>
 <dd>
 
-**per_page:** `Integer` — Number of records to return per page. Default `25`.
+**per_page:** `Integer` — Number of records to return per page. Default `100`.
     
 </dd>
 </dl>
@@ -2339,7 +2339,7 @@ client.cdrs.retranscribe(call_id: "bbaa37bf-430a-46da-ade3-c248e4070160")
 <dl>
 <dd>
 
-**language:** `Wavix::Types::TranscriptionLanguage` 
+**language:** `Wavix::Types::TranscriptionLanguage` — When `language` is `null` or omitted, the call's own language is used when it has one; otherwise the platform auto-detects the language.
     
 </dd>
 </dl>
@@ -2538,7 +2538,7 @@ client.cdrs.list_all(
   sip_trunk: "12321",
   uuid: "99df5ffd-962a-410f-bcce-d08f1f7f328c",
   page: 1,
-  per_page: 25
+  per_page: 100
 )
 ```
 </dd>
@@ -2618,7 +2618,7 @@ client.cdrs.list_all(
 <dl>
 <dd>
 
-**page:** `Integer` — Page number to retrieve. Default `1`.
+**page:** `Integer` — Not used. The stream returns every matching call.
     
 </dd>
 </dl>
@@ -2626,7 +2626,7 @@ client.cdrs.list_all(
 <dl>
 <dd>
 
-**per_page:** `Integer` — Number of records to return per page. Default `25`.
+**per_page:** `Integer` — Not used. The stream returns every matching call.
     
 </dd>
 </dl>
@@ -2737,7 +2737,7 @@ client.call_recording.list(
 <dl>
 <dd>
 
-**sip_trunks:** `String` — Filters recordings of outbound calls placed through the listed SIP trunk logins.
+**sip_trunks:** `String` — Filters recordings of outbound calls placed through the listed SIP trunk logins, one `sip_trunks[]` per login.
     
 </dd>
 </dl>
@@ -3142,7 +3142,7 @@ client.speech_analytics.retranscribe(
 <dl>
 <dd>
 
-**callback_url:** `String` — Callback URL for transcription status updates.
+**callback_url:** `String` — Callback URL for transcription status updates. Must be an `http` or `https` URL.
     
 </dd>
 </dl>
@@ -4322,7 +4322,7 @@ client.link_shortener.create(link: "https://your-site.com/long-url")
 <dl>
 <dd>
 
-**phone:** `String` — Phone number the short link is associated with, in E.164 format (without the leading `+`). Used to attribute click metrics returned by short link metrics list.
+**phone:** `String` — Phone number the short link is associated with, in E.164 format. The leading `+` is optional. Used to attribute click metrics returned by short link metrics list.
     
 </dd>
 </dl>
@@ -6237,7 +6237,8 @@ client.sms_and_mms.sender_ids.create(
   sender_id: "Wavix",
   type: "numeric",
   countries: ["countries"],
-  usecase: "transactional"
+  usecase: "transactional",
+  samples: ["Sample message 1", "Sample message 2"]
 )
 ```
 </dd>
@@ -6253,7 +6254,7 @@ client.sms_and_mms.sender_ids.create(
 <dl>
 <dd>
 
-**sender_id:** `String` — Sender ID name. Can be either an alphanumeric string or a  phone number.
+**sender_id:** `String` — Sender ID name. For an alphanumeric Sender ID, 3 to 11 letters, digits, spaces, and `+ _ & -`, with at least one letter and no leading space. For a numeric one, a purchased SMS-enabled number, digits only.
     
 </dd>
 </dl>
@@ -6293,7 +6294,7 @@ client.sms_and_mms.sender_ids.create(
 <dl>
 <dd>
 
-**samples:** `Internal::Types::Array[String]` — Message samples.
+**samples:** `Internal::Types::Array[String]` — Examples of the messages you plan to send from the Sender ID, 1 to 3.
     
 </dd>
 </dl>
@@ -6641,7 +6642,7 @@ Returns a paginated list of SMS and MMS messages for the authenticated account, 
 client.sms_and_mms.messages.list(
   sent_after: "2023-04-10",
   sent_before: "2023-04-13",
-  type: "outbound",
+  type: "inbound",
   from: "15072429497",
   to: "16419252149",
   tag: "campaignX",
@@ -6678,7 +6679,7 @@ client.sms_and_mms.messages.list(
 <dl>
 <dd>
 
-**type:** `String` — Filters messages by direction. One of `inbound` (messages received by the account) or `outbound` (messages sent by the account).
+**type:** `Wavix::SmsAndMms::Messages::Types::ListMessagesRequestType` — Filters messages by direction. One of `inbound` (messages received by the account) or `outbound` (messages sent by the account).
     
 </dd>
 </dl>
@@ -6957,7 +6958,7 @@ Streams matching SMS and MMS messages as newline-delimited JSON (NDJSON), one me
 client.sms_and_mms.messages.list_all(
   sent_after: "2023-04-10T00:00:00",
   sent_before: "2023-04-13T23:59:59",
-  type: "outbound",
+  type: "inbound",
   from: "15072429497",
   to: "16419252149",
   tag: "campaignX"
@@ -6992,7 +6993,7 @@ client.sms_and_mms.messages.list_all(
 <dl>
 <dd>
 
-**type:** `String` — Filters messages by direction. One of `inbound` (messages received by the account) or `outbound` (messages sent by the account).
+**type:** `Wavix::SmsAndMms::Messages::Types::ListAllMessagesRequestType` — Filters messages by direction. One of `inbound` (messages received by the account) or `outbound` (messages sent by the account).
     
 </dd>
 </dl>

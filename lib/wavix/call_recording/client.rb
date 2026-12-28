@@ -38,7 +38,7 @@ module Wavix
         query_params["from"] = params[:from] if params.key?(:from)
         query_params["to"] = params[:to] if params.key?(:to)
         query_params["call_uuid"] = params[:call_uuid] if params.key?(:call_uuid)
-        query_params["sip_trunks"] = params[:sip_trunks] if params.key?(:sip_trunks)
+        query_params["sip_trunks[]"] = params[:sip_trunks] if params.key?(:sip_trunks)
         query_params["page"] = params[:page] if params.key?(:page)
         query_params["per_page"] = params[:per_page] if params.key?(:per_page)
 

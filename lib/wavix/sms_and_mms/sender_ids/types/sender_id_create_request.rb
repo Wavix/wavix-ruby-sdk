@@ -15,7 +15,7 @@ module Wavix
 
           field :monthly_volume, -> { Wavix::SmsAndMms::SenderIDs::Types::SenderIDCreateRequestMonthlyVolume }, optional: true, nullable: false
 
-          field :samples, -> { Internal::Types::Array[String] }, optional: true, nullable: false
+          field :samples, -> { Internal::Types::Array[String] }, optional: false, nullable: false
         end
       end
     end
