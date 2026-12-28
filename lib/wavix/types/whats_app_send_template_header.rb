@@ -2,25 +2,32 @@
 
 module Wavix
   module Types
-    # Header content, required only when the template's `header` component needs one. Each `type` requires specific
-    # fields and rejects the others, as listed in the `type` description. Consumed in `template.header` by
-    # `whatsapp_messages_send`.
+    # Header content, required only when the template's `header` component needs one. Consumed in `template.header` by
+    # `whatsapp_messages_send`. The `type` field decides which other fields are required; each type rejects the fields
+    # of the others. Possible values:
+    #
+    # - `text` — Text header with a `{{1}}` placeholder. Requires `placeholder`.
+    # - `text_named_parameters` — Text header with a named placeholder. Requires `parameter_name` and `text`.
+    # - `image` — Image header. Requires `media_url`.
+    # - `video` — Video header. Requires `media_url`.
+    # - `document` — Document header. Requires `media_url` and `filename`.
+    # - `location` — Location header. Requires `latitude` and `longitude`.
     class WhatsAppSendTemplateHeader < Internal::Types::Model
-      field :type, -> { Wavix::Types::WhatsAppSendTemplateHeaderType }, optional: false, nullable: false
+      extend Wavix::Internal::Types::Union
 
-      field :placeholder, -> { String }, optional: true, nullable: false
+      discriminant :type
 
-      field :media_url, -> { String }, optional: true, nullable: false
+      member -> { Wavix::Types::WhatsAppSendTemplateHeaderText }, key: "TEXT"
 
-      field :filename, -> { String }, optional: true, nullable: false
+      member -> { Wavix::Types::WhatsAppSendTemplateHeaderTextNamedParameters }, key: "TEXT_NAMED_PARAMETERS"
 
-      field :latitude, -> { Integer }, optional: true, nullable: false
+      member -> { Wavix::Types::WhatsAppSendTemplateHeaderImage }, key: "IMAGE"
 
-      field :longitude, -> { Integer }, optional: true, nullable: false
+      member -> { Wavix::Types::WhatsAppSendTemplateHeaderVideo }, key: "VIDEO"
 
-      field :parameter_name, -> { String }, optional: true, nullable: false
+      member -> { Wavix::Types::WhatsAppSendTemplateHeaderDocument }, key: "DOCUMENT"
 
-      field :text, -> { String }, optional: true, nullable: false
+      member -> { Wavix::Types::WhatsAppSendTemplateHeaderLocation }, key: "LOCATION"
     end
   end
 end

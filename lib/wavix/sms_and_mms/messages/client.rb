@@ -23,7 +23,7 @@ module Wavix
         # @option request_options [Integer] :timeout_in_seconds
         # @option params [String, nil] :sent_after
         # @option params [String, nil] :sent_before
-        # @option params [String] :type
+        # @option params [Wavix::SmsAndMms::Messages::Types::ListMessagesRequestType] :type
         # @option params [String, nil] :from
         # @option params [String, nil] :to
         # @option params [Wavix::Types::MessageDeliveryStatus, nil] :status
@@ -151,7 +151,7 @@ module Wavix
         # @option request_options [Integer] :timeout_in_seconds
         # @option params [String, nil] :sent_after
         # @option params [String, nil] :sent_before
-        # @option params [String] :type
+        # @option params [Wavix::SmsAndMms::Messages::Types::ListAllMessagesRequestType] :type
         # @option params [String, nil] :from
         # @option params [String, nil] :to
         # @option params [Wavix::Types::MessageDeliveryStatus, nil] :status

@@ -10,7 +10,7 @@ module Wavix
 
       field :callerid, -> { String }, optional: false, nullable: true
 
-      field :label, -> { String }, optional: false, nullable: false
+      field :label, -> { String }, optional: false, nullable: true
 
       field :auth_method, -> { String }, optional: false, nullable: false
 

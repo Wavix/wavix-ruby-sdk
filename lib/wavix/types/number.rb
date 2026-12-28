@@ -41,9 +41,9 @@ module Wavix
 
       field :seconds, -> { String }, optional: false, nullable: false
 
-      field :added, -> { String }, optional: false, nullable: false
+      field :added, -> { String }, optional: false, nullable: true
 
-      field :paid_until, -> { String }, optional: false, nullable: false
+      field :paid_until, -> { String }, optional: false, nullable: true
 
       field :sms_enabled, -> { Internal::Types::Boolean }, optional: false, nullable: false
 

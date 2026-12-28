@@ -9,7 +9,7 @@ module Wavix
 
           field :sent_before, -> { String }, optional: true, nullable: false
 
-          field :type, -> { String }, optional: false, nullable: false
+          field :type, -> { Wavix::SmsAndMms::Messages::Types::ListMessagesRequestType }, optional: false, nullable: false
 
           field :from, -> { String }, optional: true, nullable: false
 

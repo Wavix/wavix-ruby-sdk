@@ -14,7 +14,7 @@ module Wavix
 
         field :call_uuid, -> { String }, optional: true, nullable: false
 
-        field :sip_trunks, -> { String }, optional: true, nullable: false
+        field :sip_trunks, -> { String }, optional: true, nullable: false, api_name: "sip_trunks[]"
 
         field :page, -> { Integer }, optional: true, nullable: false
 
